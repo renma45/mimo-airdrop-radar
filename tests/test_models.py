@@ -1,5 +1,5 @@
 """Smoke test for the package import + dataclass roundtrips."""
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from mimo_radar import __version__
 from mimo_radar.models import ActionType, Classification, Item, ProcessedItem, Verdict
@@ -11,15 +11,15 @@ def test_version():
 
 def test_item_fingerprint_stable():
     a = Item(
-        source="x", fetched_at=datetime.now(UTC),
+        source="x", fetched_at=datetime.now(timezone.utc),
         title="hi", url="https://example.com/a",
     )
     b = Item(
-        source="x", fetched_at=datetime.now(UTC),
+        source="x", fetched_at=datetime.now(timezone.utc),
         title="hi (different fetched_at)", url="https://example.com/a",
     )
     c = Item(
-        source="x", fetched_at=datetime.now(UTC),
+        source="x", fetched_at=datetime.now(timezone.utc),
         title="hi", url="https://example.com/b",
     )
     assert a.fingerprint() == b.fingerprint()
@@ -30,7 +30,7 @@ def test_processed_roundtrip():
     p = ProcessedItem(
         item=Item(
             source="rss",
-            fetched_at=datetime.now(UTC),
+            fetched_at=datetime.now(timezone.utc),
             title="V0 Punks free mint live",
             url="https://v0punks.xyz/mint",
         ),

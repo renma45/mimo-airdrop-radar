@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Iterable
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
-import feedparser
+import feedparser  # type: ignore[import-untyped]
 import httpx
 from pydantic import HttpUrl
 
@@ -19,7 +19,7 @@ async def ingest(sources: list[SourceConfig]) -> list[Item]:
     results = await asyncio.gather(*coros, return_exceptions=True)
     items: list[Item] = []
     for r in results:
-        if isinstance(r, Exception):
+        if isinstance(r, BaseException):
             # Soft-fail per source; one bad RSS shouldn't kill the run.
             continue
         items.extend(r)
@@ -52,7 +52,7 @@ async def _ingest_rss(s: SourceConfig) -> list[Item]:
         items.append(
             Item(
                 source=name,
-                fetched_at=datetime.now(UTC),
+                fetched_at=datetime.now(timezone.utc),
                 title=title,
                 body=body[:4000],
                 url=HttpUrl(link),

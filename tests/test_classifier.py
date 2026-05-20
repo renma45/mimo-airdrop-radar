@@ -1,5 +1,5 @@
 """Classifier unit test — uses respx to stub the MiMo HTTP client."""
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 import httpx
 import pytest
@@ -14,7 +14,7 @@ from mimo_radar.models import ActionType, Item, Verdict
 def _item(title: str, body: str = "") -> Item:
     return Item(
         source="test",
-        fetched_at=datetime.now(UTC),
+        fetched_at=datetime.now(timezone.utc),
         title=title,
         body=body,
         url="https://example.com/post",

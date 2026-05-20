@@ -13,7 +13,7 @@ from rich.table import Table
 
 from . import __version__
 from .config import load_config
-from .runner import run_once
+from .runner import RunReport, run_once
 
 console = Console()
 
@@ -82,7 +82,7 @@ def watch(config_path: str, interval: str, verbose: bool) -> None:
             return
 
 
-def _print_report(r) -> None:
+def _print_report(r: RunReport) -> None:
     t = Table(title="mimo-radar scan", show_lines=False)
     t.add_column("metric", style="cyan")
     t.add_column("value", justify="right")

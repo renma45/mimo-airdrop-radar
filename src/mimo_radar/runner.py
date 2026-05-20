@@ -10,7 +10,7 @@ from .classifier import classify
 from .config import AppConfig
 from .ingest import dedupe, ingest
 from .mimo_client import MimoClient
-from .models import ProcessedItem, Verdict
+from .models import Item, ProcessedItem, Verdict
 from .notify import notify_telegram
 
 log = logging.getLogger(__name__)
@@ -44,7 +44,7 @@ async def run_once(cfg: AppConfig) -> RunReport:
         # Bound concurrency so we don't slam the MiMo API on first run.
         sem = asyncio.Semaphore(8)
 
-        async def _classify(item):
+        async def _classify(item: Item) -> ProcessedItem:
             async with sem:
                 return await classify(client, cfg.mimo, cfg.filter, item)
 
