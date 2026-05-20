@@ -1,0 +1,35 @@
+# Example config — copy to config.yaml and fill in env vars or values.
+
+mimo:
+  api_key: ${MIMO_API_KEY}
+  base_url: https://api.xiaomimimo.com/v1
+  fast_model: mimo-flash
+  reasoning_model: mimo-reasoning-pro
+  thinking_budget: 2048
+
+sources:
+  - kind: rss
+    url: https://defillama.com/airdrops/rss
+    name: DeFiLlama Airdrops
+  - kind: rss
+    url: https://blog.zora.co/feed
+    name: Zora Blog
+  - kind: rss
+    url: https://mirror.xyz/0xfb843640e8b76e9863b48b71c785f7977e34db0c/feed/atom
+    name: NFT Now (Mirror)
+
+filter:
+  min_confidence: 0.55
+  exclude_chains: []
+  max_value_eth: 0.005
+
+notify:
+  telegram:
+    bot_token: ${TELEGRAM_BOT_TOKEN}
+    chat_id: ${TELEGRAM_CHAT_ID}
+  digest:
+    every: 6h
+    include_misses: false
+
+onchain:
+  alchemy_api_key: ${ALCHEMY_API_KEY}
